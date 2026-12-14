@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ana Sayfa | Kahve Dünyası</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div><img src="images/playstore_logo.png" alt="Google Play"><img src="images/apple_logo.png" alt="App Store"><img src="images/huawei_logo.png" alt="Huawei AppGallery"></div>
+      <a class="phone" href="tel:08503937070"><img src="images/ikon_telefon.png" alt="">0 (850) 393 7070</a>
+      <a href="giris.html">Üye Ol / Giriş Yap</a>
+      <div>TR ▾</div>
+    </div>
+    <div class="head">
+      <a href="index.html"><img class="logo" src="images/kahve_dunyasi_logo.png" alt="Kahve Dünyası"></a>
+      <div class="icons">
+        <button type="button" id="searchBtn" aria-label="Ara" aria-expanded="false"><img src="images/ikon_arama.png" alt=""></button>
+        <a href="sepet.html" aria-label="Sepet"><img src="images/ikon_sepet.png" alt=""></a>
+        <a href="giris.html" aria-label="Hesabım"><img src="images/ikon_hesap.png" alt=""></a>
+      </div>
+    </div>
+    <nav class="menu"><a href="urunler.html">HEDİYE GÖNDER</a><a href="urunler.html">KAHVE</a><a href="urunler.html">ÇİKOLATA</a><a href="urunler.html">PASTACILIK</a></nav>
+    <form class="search" id="search" action="urunler.html" hidden>
+      <input type="search" placeholder="Ürün, kahve, çikolata ara..." aria-label="Arama">
+    </form>
+  </header>
+  <main>
+    <div class="hero">
+      <p class="kicker">HER YUDUMDA</p>
+      <h1>GERÇEK KAHVE<br>KEYFİ</h1>
+      <p class="text">Özenle seçilen kahve çekirdekleri ve eşsiz<br>lezzetlerle dolu dünyamızı keşfedin.</p>
+      <a class="btn" href="urunler.html">HEMEN KEŞFEDİN</a>
+      <img src="images/giris_kahve.png" alt="Kahve portafiltreleri">
+    </div>
+    <section>
+      <h2>Kategoriler</h2>
+      <div class="cats">
+      <a href="urunler.html"><img src="images/kat_hediye.png" alt=""><span>Hediye Gönder</span></a>
+      <a href="urunler.html"><img src="images/kat_kahve.png" alt=""><span>Kahve</span></a>
+      <a href="urunler.html"><img src="images/kat_cikolata.png" alt=""><span>Çikolata</span></a>
+      <a href="urunler.html"><img src="images/kat_pastacilik.png" alt=""><span>Pastacılık</span></a>
+      </div>
+    </section>
+    <section class="banners">
+      <h2>Haberler ve Fırsatlar</h2>
+      <a href="urunler.html"><img src="images/afis_iyilik.png" alt="İyilik en güzel hediye"></a>
+      <a href="urunler.html"><img src="images/afis_hediye.png" alt="Sizin hediyeniz en tatlısı"></a>
+    </section>
+    <section>
+      <h2>Yeni Çıkanlar</h2>
+      <div class="products">
+    <article class="card">
+      <img src="images/urun_popcik.png" alt="Popçik Patırdak Çikolata (40gr)">
+      <h3>Popçik Patırdak Çikolata (40gr)</h3>
+      <div class="buy"><b>75.00 TL</b><button type="button" class="btn">Sepete Ekle</button></div>
+    </article>
+    <article class="card">
+      <img src="images/urun_cokoliko.png" alt="Çokoliko (400gr)">
+      <h3>Çokoliko (400gr)</h3>
+      <div class="buy"><b>290.00 TL</b><button type="button" class="btn">Sepete Ekle</button></div>
+    </article>
+      </div>
+    </section>
+    <section class="recipe">
+      <h2>Tarifler ve Kahve Atölyesi</h2>
+      <img src="images/tarif_gorseli.png" alt="Pasta ve latte">
+      <p>Evde kendinizi şımartmak için barista kalitesinde tariflerimizi keşfedin. Klasik Türk kahvesi varyasyonlarından egzotik latte’lere ve kahveli tatlılara kadar her zevke uygun tarifler. Atölye bölümümüzde kahve yapım tekniklerini öğrenin.</p>
+      <a class="btn" href="#">Tariflerimizi Keşfedin</a>
+      <a class="more" href="#">Atölyeye Göz Atın &gt;</a>
+    </section>
+  </main>
+  <footer>
+    <div><a href="urunler.html">Kategoriler</a><a href="#">Hakkımızda</a></div>
+    <div><a href="#">Mağazalar</a><a href="#">Müşteri Hizmetleri</a></div>
+    <div class="social"><a href="#"><img src="images/ikon_instagram.png" alt="Instagram"></a><a href="#"><img src="images/ikon_x.png" alt="X"></a><a href="#"><img src="images/ikon_eposta.png" alt="E-posta"></a></div>
+  </footer>
+  <div class="toast" role="status"></div>
+<script>
+  const toast = document.querySelector('.toast');
+  let timer;
+  document.querySelectorAll('.buy button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      toast.textContent = 'Ürün sepete eklendi!';
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove('show'); }, 2000);
+    });
+  });
+</script>
+<script>
+  const searchBtn = document.getElementById('searchBtn');
+  const search = document.getElementById('search');
+  searchBtn.addEventListener('click', function () {
+    search.hidden = !search.hidden;
+    searchBtn.setAttribute('aria-expanded', String(!search.hidden));
+    if (!search.hidden) search.querySelector('input').focus();
+  });
+</script>
+</body>
+</html>

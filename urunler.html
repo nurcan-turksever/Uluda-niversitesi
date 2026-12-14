@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ürünler | Kahve Dünyası</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-products">
+  <a class="back" href="index.html">‹ Geri</a>
+  <main class="products">
+    <article class="card">
+      <img src="images/urun_turk_kahvesi.png" alt="Çok Kavrulmuş Türk Kahvesi (100gr)">
+      <h3>Çok Kavrulmuş Türk Kahvesi (100gr)</h3>
+      <div class="buy"><b>100.00 TL</b><button type="button" class="btn">Sepete Ekle</button></div>
+    </article>
+    <article class="card">
+      <img src="images/urun_bademli_cikolata.png" alt="Bonte Sütlü Çikolatalı (100gr)">
+      <h3>Bonte Sütlü Çikolatalı (100gr)</h3>
+      <div class="buy"><b>240.00 TL</b><button type="button" class="btn">Sepete Ekle</button></div>
+    </article>
+    <article class="card">
+      <img src="images/urun_popcik.png" alt="Popçik Patırdak Çikolata (40gr)">
+      <h3>Popçik Patırdak Çikolata (40gr)</h3>
+      <div class="buy"><b>75.00 TL</b><button type="button" class="btn">Sepete Ekle</button></div>
+    </article>
+    <article class="card">
+      <img src="images/urun_filtre_kahve.png" alt="Filtre Kahve (250gr)">
+      <h3>Filtre Kahve (250gr)</h3>
+      <div class="buy"><b>250.00 TL</b><button type="button" class="btn">Sepete Ekle</button></div>
+    </article>
+    <article class="card">
+      <img src="images/urun_bitter_gofrit.png" alt="5’li Bitter Gofrik">
+      <h3>5’li Bitter Gofrik</h3>
+      <div class="buy"><b>290.00 TL</b><button type="button" class="btn">Sepete Ekle</button></div>
+    </article>
+    <article class="card">
+      <img src="images/urun_drajeli_findikli.png" alt="Darje Sütlü Fındıklı (120gr)">
+      <h3>Darje Sütlü Fındıklı (120gr)</h3>
+      <div class="buy"><b>290.00 TL</b><button type="button" class="btn">Sepete Ekle</button></div>
+    </article>
+    <article class="card">
+      <img src="images/urun_cikolata_kutusu.png" alt="Selection Kapsül Kahve 10’lu Kutu">
+      <h3>Selection Kapsül Kahve 10’lu Kutu</h3>
+      <div class="buy"><b>300.00 TL</b><button type="button" class="btn">Sepete Ekle</button></div>
+    </article>
+    <article class="card">
+      <img src="images/urun_cekirdek_kahve.png" alt="Kenya Yöresel Filtre Kahve (200gr) - Çekirdek">
+      <h3>Kenya Yöresel Filtre Kahve (200gr) - Çekirdek</h3>
+      <div class="buy"><b>290.00 TL</b><button type="button" class="btn">Sepete Ekle</button></div>
+    </article>
+    <article class="card">
+      <img src="images/urun_findik_aromali.png" alt="Fındık Aromalı Filtre Kahve (250gr)">
+      <h3>Fındık Aromalı Filtre Kahve (250gr)</h3>
+      <div class="buy"><b>290.00 TL</b><button type="button" class="btn">Sepete Ekle</button></div>
+    </article>
+  </main>
+  <div class="toast" role="status"></div>
+<script>
+  const toast = document.querySelector('.toast');
+  let timer;
+  document.querySelectorAll('.buy button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      toast.textContent = 'Ürün sepete eklendi!';
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove('show'); }, 2000);
+    });
+  });
+</script>
+</body>
+</html>
